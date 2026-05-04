@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A portfolio project.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Project title" },
+        "description": { "type": "string", "description": "Project description" },
+        "category": { "type": "string", "description": "Project category" },
+        "imageUrl": { "type": "string", "description": "Image URL" },
+        "link": { "type": "string", "description": "External link to the project" },
+        "order": { "type": "number", "description": "Display order" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "imageUrl", "createdAt", "updatedAt"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Key-value pairs for site settings.",
+      "type": "object",
+      "properties": {
+        "value": { "type": "string", "description": "JSON string of the setting value" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["value", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "projects": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects collection."
+    },
+    "settings": {
+      "schema": { "$ref": "#/entities/Setting" },
+      "description": "Site settings like hero image, texts."
+    }
+  }
+}
